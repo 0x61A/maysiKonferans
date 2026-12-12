@@ -1,0 +1,644 @@
+/* ==========================================================================
+   MAYSİ arayüz katmanı
+   Metronic 8 (demo1) üzerine MAYSİ Figma tasarımının renk, ölçü ve bileşenleri.
+   Bölümler:
+     1. Tasarım değişkenleri (açık / koyu tema)
+     2. Metronic ve Bootstrap ayarları
+     3. Yerleşim: sidebar, header, içerik, footer
+     4. Temel bileşenler: ikon, buton, kart, form, sekme, rozet, uyarı, tablo
+     5. Sayfa bileşenleri
+     6. Giriş ekranları
+     7. Duyarlı (responsive) ayarlar
+   ========================================================================== */
+
+/* 1. Tasarım değişkenleri ------------------------------------------------- */
+:root,
+[data-bs-theme=light] {
+    --ms-brand: #3c8dbc;          /* sidebar, karşılama alanları */
+    --ms-brand-dark: #367fa9;     /* sidebar seçili alanlar */
+    --ms-accent: #00c0ef;         /* ana buton, aktif menü, vurgu */
+    --ms-accent-hover: #00add8;
+    --ms-accent-soft: #e7f4f3;    /* bilgi zeminleri, avatar */
+    --ms-brand-soft: #ebf1f9;
+    --ms-on-brand-muted: #afc2d0;
+    --ms-on-brand-eyebrow: #9bd4d0;
+
+    --ms-text: #152b42;
+    --ms-text-muted: #64758a;
+    --ms-text-faint: #92a0af;
+    --ms-border: #dfe6ec;
+    --ms-bg: #f3f6f8;
+    --ms-surface: #ffffff;
+    --ms-surface-muted: #f3f6f8;
+
+    --ms-warning: #a06a13;
+    --ms-warning-soft: #fff5df;
+    --ms-danger: #b64a50;
+    --ms-danger-soft: #fceff0;
+
+    --ms-radius-sm: 6px;
+    --ms-radius: 8px;
+    --ms-radius-lg: 12px;
+
+    --ms-sidebar-width: 232px;
+    --ms-header-height: 80px;
+}
+
+[data-bs-theme=dark] {
+    --ms-brand: #1d4a66;
+    --ms-brand-dark: #173d55;
+    --ms-accent-soft: #12333a;
+    --ms-brand-soft: #172c40;
+    --ms-text: #e6edf3;
+    --ms-text-muted: #9aabbd;
+    --ms-text-faint: #73859a;
+    --ms-border: #263446;
+    --ms-bg: #0f1822;
+    --ms-surface: #152230;
+    --ms-surface-muted: #1b2a3a;
+    --ms-warning-soft: #3a2e14;
+    --ms-warning: #e0b05c;
+    --ms-danger-soft: #3b1f24;
+    --ms-danger: #e2868b;
+}
+
+/* 2. Metronic ve Bootstrap ayarları --------------------------------------- */
+body.app-maysi {
+    --bs-primary: var(--ms-accent);
+    --bs-primary-active: var(--ms-accent-hover);
+    --bs-primary-light: var(--ms-accent-soft);
+    --bs-primary-rgb: 0, 192, 239;
+    --bs-body-color: var(--ms-text);
+    --bs-body-bg: var(--ms-bg);
+    --bs-border-color: var(--ms-border);
+    --bs-app-bg-color: var(--ms-bg);
+    --bs-app-blank-bg-color: var(--ms-bg);
+    --bs-app-header-base-bg-color: var(--ms-surface);
+    --bs-app-header-minimize-bg-color: var(--ms-surface);
+    --bs-app-header-base-box-shadow: none;
+    --bs-app-header-minimize-box-shadow: none;
+    --bs-app-sidebar-base-bg-color: var(--ms-brand);
+    --bs-app-footer-bg-color: transparent;
+    font-family: Inter, Helvetica, sans-serif;
+    color: var(--ms-text);
+    background-color: var(--ms-bg);
+}
+
+@media (min-width: 992px) {
+    body.app-maysi {
+        --bs-app-sidebar-width: var(--ms-sidebar-width);
+        --bs-app-sidebar-width-actual: var(--ms-sidebar-width);
+        --bs-app-header-height: var(--ms-header-height);
+        --bs-app-header-height-actual: var(--ms-header-height);
+    }
+}
+
+.app-maysi a { color: inherit; }
+.app-maysi .dropdown-menu { border-color: var(--ms-border); border-radius: var(--ms-radius); font-size: 12px; }
+.app-maysi .dropdown-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: var(--ms-text); }
+.app-maysi .dropdown-item:hover,
+.app-maysi .dropdown-item:focus { background: var(--ms-surface-muted); color: var(--ms-text); }
+
+.ms-text-muted { color: var(--ms-text-muted) !important; }
+.ms-text-faint { color: var(--ms-text-faint) !important; }
+.ms-text-accent { color: var(--ms-accent) !important; }
+.ms-text-warning { color: var(--ms-warning) !important; }
+.ms-text-danger { color: var(--ms-danger) !important; }
+.ms-fs-10 { font-size: 10px !important; }
+.ms-fs-11 { font-size: 11px !important; }
+.ms-fs-12 { font-size: 12px !important; }
+.ms-fs-13 { font-size: 13px !important; }
+.ms-divider { height: 1px; background: var(--ms-border); border: 0; margin: 0; opacity: 1; }
+.ms-stack { display: flex; flex-direction: column; gap: 24px; }
+
+/* 3. Yerleşim ------------------------------------------------------------- */
+
+/* Sidebar */
+.ms-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 29px 20px 24px;
+    background-color: var(--ms-brand);
+    overflow-y: auto;
+}
+
+.ms-sidebar-top { display: flex; flex-direction: column; gap: 30px; }
+.ms-sidebar-section { display: flex; flex-direction: column; gap: 9px; }
+.ms-sidebar-heading {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--ms-on-brand-muted);
+}
+
+.ms-role-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px;
+    border-radius: var(--ms-radius);
+    background-color: var(--ms-brand-dark);
+    color: #fff;
+    font-size: 12px;
+}
+.ms-role-chip .ms-icon { width: 17px; height: 17px; }
+
+.ms-nav { display: flex; flex-direction: column; gap: 6px; }
+.ms-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 44px;
+    padding: 0 11px;
+    border-radius: var(--ms-radius);
+    font-size: 12px;
+    color: var(--ms-on-brand-muted) !important;
+    transition: background-color .15s ease, color .15s ease;
+}
+.ms-nav-link:hover { background-color: rgba(255, 255, 255, .08); color: #fff !important; }
+.ms-nav-link.active { background-color: var(--ms-accent); color: #fff !important; font-weight: 600; }
+.ms-nav-secondary .ms-nav-link { gap: 10px; height: 40px; }
+.ms-nav-secondary .ms-nav-link.active { background-color: var(--ms-brand-dark); font-weight: 400; color: var(--ms-on-brand-muted) !important; }
+
+.ms-sidebar-bottom { display: flex; flex-direction: column; gap: 14px; }
+.ms-sidebar-divider { height: 1px; background-color: var(--ms-brand-dark); }
+.ms-sidebar-note { font-size: 10px; color: var(--ms-on-brand-muted); }
+
+.ms-theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 0;
+    background: none;
+    font-size: 11px;
+    color: var(--ms-on-brand-muted);
+}
+.ms-theme-toggle:hover { color: #fff; }
+
+/* Marka */
+.ms-brand { display: inline-flex; align-items: center; gap: 11px; color: #fff !important; }
+.ms-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 38px;
+    border-radius: var(--ms-radius);
+    background-color: var(--ms-accent);
+    color: #fff;
+}
+.ms-brand-mark .ms-icon { width: 24px; height: 24px; }
+.ms-brand-text { display: flex; flex-direction: column; line-height: 1.5; }
+.ms-brand-name { font-size: 23px; }
+.ms-brand-tagline { font-size: 9px; font-weight: 500; color: var(--ms-on-brand-muted); }
+
+/* Header */
+.ms-header { border-bottom: 1px solid var(--ms-border); }
+.ms-header .app-container { padding-left: 32px !important; padding-right: 32px !important; }
+
+.ms-breadcrumb { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--ms-text-muted); }
+.ms-breadcrumb [aria-current] { color: var(--ms-text); }
+.ms-breadcrumb-sep { display: flex; color: var(--ms-text-muted); }
+
+.ms-header-session { display: flex; align-items: center; gap: 18px; }
+.ms-header-date { font-size: 11px; color: var(--ms-text-muted); }
+.ms-header-icon { display: flex; padding: 0; border: 0; background: none; color: var(--ms-text-muted); }
+.ms-header-icon .ms-icon { width: 19px; height: 19px; }
+.ms-header-divider { width: 1px; height: 27px; background-color: var(--ms-border); }
+
+.ms-user-toggle { display: flex; align-items: center; gap: 18px; padding: 0; border: 0; background: none; text-align: left; }
+.ms-user-meta { flex-direction: column; line-height: 1.5; }
+.ms-user-name { font-size: 12px; font-weight: 600; color: var(--ms-text); }
+.ms-user-role { font-size: 10px; color: var(--ms-text-muted); }
+
+.ms-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: var(--ms-accent-soft);
+    color: var(--ms-accent);
+    font-size: 12px;
+}
+.ms-avatar-lg { width: 64px; height: 64px; font-size: 22px; }
+
+/* İçerik ve footer */
+.app-maysi .app-content { padding: 32px 0 0; }
+.app-maysi .app-content .app-container,
+.ms-footer .app-container { padding-left: 32px !important; padding-right: 32px !important; }
+.ms-footer { padding: 32px 0 24px; font-size: 10px; color: var(--ms-text-faint); }
+
+/* 4. Temel bileşenler ----------------------------------------------------- */
+
+/* İkon */
+.ms-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+.ms-icon * { vector-effect: non-scaling-stroke; stroke-width: 1.7; }
+.ms-icon-xs { width: 13px; height: 13px; }
+.ms-icon-sm { width: 16px; height: 16px; }
+.ms-icon-lg { width: 24px; height: 24px; }
+
+.ms-icon-box {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--ms-radius);
+    background-color: var(--ms-accent-soft);
+    color: var(--ms-accent);
+}
+.ms-icon-box .ms-icon { width: 24px; height: 24px; }
+.ms-icon-box-sm { width: 36px; height: 36px; }
+.ms-icon-box-sm .ms-icon { width: 18px; height: 18px; }
+.ms-icon-box-muted { background-color: var(--ms-surface-muted); color: var(--ms-brand); }
+
+/* Butonlar */
+.app-maysi .btn.ms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--ms-radius);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.app-maysi .btn.ms-btn .ms-icon { width: 16px; height: 16px; }
+.app-maysi .btn.ms-btn-sm { height: 34px; padding: 0 12px; font-size: 12px; }
+.app-maysi .btn.ms-btn-primary { background-color: var(--ms-accent); color: #fff; }
+.app-maysi .btn.ms-btn-primary:hover { background-color: var(--ms-accent-hover); color: #fff; }
+.app-maysi .btn.ms-btn-outline { background-color: var(--ms-surface); border: 1px solid var(--ms-border) !important; color: var(--ms-text); }
+.app-maysi .btn.ms-btn-outline:hover { border-color: var(--ms-accent) !important; color: var(--ms-accent); }
+.app-maysi .btn.ms-btn-ghost { background: transparent; color: var(--ms-text); }
+.app-maysi .btn.ms-btn-ghost:hover { color: var(--ms-accent); }
+.app-maysi .btn.ms-btn-danger { background-color: var(--ms-danger-soft); color: var(--ms-danger); }
+.app-maysi .btn.ms-btn-danger:hover { background-color: var(--ms-danger); color: #fff; }
+
+.ms-link { color: var(--ms-accent) !important; font-weight: 600; font-size: 12px; }
+.ms-link:hover { text-decoration: underline; }
+.ms-link-danger { color: var(--ms-danger) !important; font-size: 11px; }
+
+/* Sayfa başlığı */
+.ms-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.ms-page-title { margin: 0 0 6px; font-size: 28px; font-weight: 400; line-height: 1.5; color: var(--ms-text); }
+.ms-page-subtitle { margin: 0; font-size: 13px; color: var(--ms-text-muted); }
+.ms-page-actions { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding-top: 13px; }
+
+/* Kart */
+.app-maysi .card.ms-card {
+    --bs-card-bg: var(--ms-surface);
+    border: 1px solid var(--ms-border);
+    border-radius: var(--ms-radius-lg);
+    box-shadow: none;
+}
+.ms-card > .card-body { padding: 24px; }
+.ms-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.ms-card-title { margin: 0; font-size: 17px; font-weight: 400; line-height: 1.5; color: var(--ms-text); }
+.ms-card-subtitle { margin: 3px 0 0; font-size: 12px; color: var(--ms-text-muted); }
+.ms-eyebrow { font-size: 11px; font-weight: 400; text-transform: uppercase; color: var(--ms-text-muted); }
+
+/* Özet göstergesi */
+.ms-stat { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 20px; }
+.ms-stat-head { display: flex; align-items: flex-start; justify-content: space-between; font-size: 12px; color: var(--ms-text-muted); }
+.ms-stat-head .ms-icon { color: var(--ms-accent); }
+.ms-stat-value { font-size: 30px; line-height: 1.5; color: var(--ms-text); }
+.ms-stat-note { font-size: 11px; color: var(--ms-text-muted); }
+
+/* Durum rozeti */
+.ms-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+.ms-badge::before { content: ""; width: 5px; height: 5px; border-radius: 3px; background-color: currentColor; }
+.ms-badge-plain::before { display: none; }
+.ms-badge-info { background-color: var(--ms-accent-soft); color: var(--ms-accent); }
+.ms-badge-primary { background-color: var(--ms-brand-soft); color: var(--ms-brand); }
+.ms-badge-warning { background-color: var(--ms-warning-soft); color: var(--ms-warning); }
+.ms-badge-danger { background-color: var(--ms-danger-soft); color: var(--ms-danger); }
+.ms-badge-muted { background-color: var(--ms-surface-muted); color: var(--ms-text-muted); }
+[data-bs-theme=dark] .ms-badge-primary { color: #7cbde3; }
+
+/* Uyarı / bilgi kutusu */
+.ms-alert { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border-radius: var(--ms-radius); font-size: 12px; line-height: 1.5; }
+.ms-alert .ms-icon { margin-top: 1px; }
+.ms-alert-body { flex: 1; }
+.ms-alert-info { background-color: var(--ms-accent-soft); color: var(--ms-accent); }
+.ms-alert-warning { background-color: var(--ms-warning-soft); color: var(--ms-warning); }
+.ms-alert-danger { background-color: var(--ms-danger-soft); color: var(--ms-danger); }
+.ms-alert a { color: inherit; white-space: nowrap; }
+
+/* Form */
+.app-maysi .ms-form-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--ms-text); }
+.app-maysi .form-control.ms-input,
+.app-maysi .form-select.ms-input {
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--ms-border);
+    border-radius: var(--ms-radius-sm);
+    background-color: var(--ms-surface);
+    font-size: 13px;
+    color: var(--ms-text);
+}
+.app-maysi .form-select.ms-input { padding-right: 36px; }
+.app-maysi textarea.form-control.ms-input { height: auto; min-height: 68px; padding: 12px; line-height: 1.55; }
+.app-maysi .ms-input::placeholder { color: var(--ms-text-faint); }
+.app-maysi .ms-input:focus { border-color: var(--ms-accent); box-shadow: 0 0 0 3px rgba(0, 192, 239, .12); }
+.app-maysi .ms-input[readonly] { background-color: var(--ms-surface); }
+
+.ms-input-group { position: relative; }
+.ms-input-group .ms-input { padding-right: 40px; }
+.ms-input-icon {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translateY(-50%);
+    color: var(--ms-text-muted);
+    pointer-events: none;
+}
+button.ms-input-icon { pointer-events: auto; cursor: pointer; }
+
+.app-maysi .form-check-input.ms-check { width: 16px; height: 16px; margin-top: 0; border-radius: 4px; border-color: var(--ms-border); }
+.app-maysi .form-check-input.ms-check:checked { background-color: var(--ms-accent); border-color: var(--ms-accent); }
+.ms-check-label { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ms-text); cursor: pointer; }
+.ms-form-hint { margin-top: 8px; font-size: 11px; color: var(--ms-text-muted); }
+
+/* Sekmeler */
+.ms-tabs { display: flex; gap: 26px; margin: 0 0 24px; padding: 0; border-bottom: 1px solid var(--ms-border); list-style: none; overflow-x: auto; }
+.ms-tab { display: block; padding: 0 0 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 13px; color: var(--ms-text-muted) !important; white-space: nowrap; }
+.ms-tab:hover { color: var(--ms-text) !important; }
+.ms-tab.active { border-bottom-color: var(--ms-accent); color: var(--ms-accent) !important; }
+
+/* Veri tablosu */
+.ms-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; }
+.ms-table thead th {
+    padding: 12px 14px;
+    background-color: var(--ms-surface-muted);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ms-text-muted);
+    white-space: nowrap;
+}
+.ms-table thead th:first-child { border-radius: var(--ms-radius-sm) 0 0 var(--ms-radius-sm); }
+.ms-table thead th:last-child { border-radius: 0 var(--ms-radius-sm) var(--ms-radius-sm) 0; }
+.ms-table tbody td { height: 76px; padding: 15px 14px; border-bottom: 1px solid var(--ms-border); font-size: 12px; color: var(--ms-text); vertical-align: middle; }
+.ms-table-sm tbody td { height: 56px; }
+.ms-cell-title { display: block; font-size: 13px; font-weight: 600; color: var(--ms-text); }
+.ms-cell-meta { display: block; margin-top: 4px; font-size: 11px; color: var(--ms-text-muted); }
+.ms-table-actions { display: flex; flex-direction: column; gap: 6px; }
+
+/* Sayfalama */
+.ms-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; font-size: 11px; color: var(--ms-text-muted); }
+.ms-pages { display: flex; gap: 8px; }
+.ms-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--ms-border);
+    border-radius: var(--ms-radius);
+    background: var(--ms-surface);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ms-text) !important;
+}
+.ms-page.active { border-color: var(--ms-accent); background-color: var(--ms-accent); color: #fff !important; }
+
+/* Bilgi listesi (etiket / değer) */
+.ms-info-label { margin-bottom: 4px; font-size: 11px; color: var(--ms-text-muted); }
+.ms-info-value { font-size: 13px; color: var(--ms-text); }
+
+/* 5. Sayfa bileşenleri ---------------------------------------------------- */
+
+/* Karşılama bandı */
+.ms-hero { display: flex; align-items: center; gap: 32px; padding: 28px; border-radius: var(--ms-radius-lg); background-color: var(--ms-brand); color: #fff; }
+.ms-hero-body { flex: 1; }
+.ms-hero-eyebrow { margin-bottom: 10px; font-size: 11px; font-weight: 600; color: var(--ms-on-brand-eyebrow); }
+.ms-hero-title { margin: 0 0 10px; font-size: 26px; font-weight: 600; line-height: 1.5; color: #fff; }
+.ms-hero-text { margin: 0; font-size: 13px; color: var(--ms-on-brand-muted); }
+.ms-hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ms-hero-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #fff !important; }
+.ms-hero .ms-icon-box { width: 64px; height: 64px; background-color: rgba(255, 255, 255, .12); color: #fff; }
+.ms-hero .ms-icon-box .ms-icon { width: 30px; height: 30px; }
+
+/* Adım göstergesi */
+.ms-stepper { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 14px 16px; border-radius: var(--ms-radius); background-color: var(--ms-surface); list-style: none; margin: 0 0 24px; }
+.ms-step { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ms-text-muted); }
+.ms-step.is-done,
+.ms-step.is-current { color: var(--ms-accent); }
+.ms-step-sep { display: flex; color: var(--ms-text); }
+
+/* Yaklaşan etkinlik (takvim günü) */
+.ms-event { display: flex; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--ms-border); }
+.ms-event + .ms-event { padding-top: 4px; }
+.ms-date-tile { display: flex; flex-direction: column; align-items: center; width: 43px; padding: 6px 0; border-radius: var(--ms-radius); background-color: var(--ms-accent-soft); color: var(--ms-accent); line-height: 1.5; }
+.ms-date-tile-day { font-size: 20px; }
+.ms-date-tile-month { font-size: 9px; font-weight: 600; }
+.ms-event-title { font-size: 12px; font-weight: 600; }
+.ms-event-place { margin: 3px 0; font-size: 10px; color: var(--ms-text-muted); }
+.ms-event-time { font-size: 11px; color: var(--ms-accent); }
+
+/* Salon kartı */
+.ms-hall { overflow: hidden; }
+.ms-hall.is-selected { border-color: var(--ms-accent) !important; }
+.ms-hall-photo { display: block; width: 100%; height: 178px; object-fit: cover; }
+.ms-hall-body { padding: 22px 22px 20px; }
+.ms-hall-campus { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ms-text-muted); }
+.ms-hall-campus .ms-icon { width: 15px; height: 15px; }
+.ms-hall-name { margin: 22px 0 18px; font-size: 19px; font-weight: 400; color: var(--ms-text); }
+.ms-hall-capacity { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; font-size: 12px; color: var(--ms-text-muted); }
+.ms-hall-capacity strong { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--ms-text); }
+.ms-hall-features { margin-bottom: 12px; font-size: 12px; color: var(--ms-text-muted); }
+.ms-hall-hours { font-size: 11px; color: var(--ms-text-muted); }
+
+/* Haftalık takvim */
+.ms-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px; font-size: 10px; color: var(--ms-text-muted); }
+.ms-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ms-legend i { width: 11px; height: 11px; border: 1px solid var(--ms-border); border-radius: 2px; }
+.ms-legend .is-busy { background: var(--ms-brand-soft); }
+.ms-legend .is-pending { background: var(--ms-warning-soft); }
+.ms-legend .is-selected { background: var(--ms-accent-soft); }
+
+.ms-week { display: grid; grid-template-columns: 48px repeat(5, minmax(110px, 1fr)); padding-bottom: 12px; overflow-x: auto; }
+.ms-week-head { display: flex; align-items: center; justify-content: center; height: 52px; background: var(--ms-surface-muted); font-size: 12px; color: var(--ms-text-muted); }
+.ms-week-head.is-today { background: var(--ms-accent-soft); color: var(--ms-accent); }
+.ms-week-hours { position: relative; }
+.ms-week-hour { height: 56px; font-size: 10px; color: var(--ms-text-muted); transform: translateY(-6px); }
+.ms-week-day { position: relative; border-left: 1px solid var(--ms-border); background-image: linear-gradient(var(--ms-border) 1px, transparent 1px); background-size: 100% 56px; border-bottom: 1px solid var(--ms-border); }
+.ms-week-day:last-child { border-right: 1px solid var(--ms-border); }
+.ms-slot {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    padding: 8px;
+    border-left: 3px solid var(--ms-brand);
+    border-radius: 4px;
+    background: var(--ms-brand-soft);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ms-brand);
+    overflow: hidden;
+}
+.ms-slot-time { font-size: 10px; margin-bottom: 4px; }
+.ms-slot.is-pending { border-left-color: var(--ms-warning); background: var(--ms-warning-soft); color: var(--ms-warning); }
+.ms-slot.is-selected { border-left-color: var(--ms-accent); background: var(--ms-accent-soft); color: var(--ms-accent); }
+.ms-slot-note { margin-top: 2px; font-size: 10px; opacity: .8; }
+
+/* Dosya ve yükleme */
+.ms-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px;
+    border: 1px dashed var(--ms-border);
+    border-radius: var(--ms-radius);
+    background-color: var(--ms-surface-muted);
+    text-align: center;
+    cursor: pointer;
+}
+.ms-dropzone .ms-icon { width: 20px; height: 20px; color: var(--ms-accent); }
+.ms-dropzone-title { font-size: 12px; font-weight: 600; color: var(--ms-accent); }
+.ms-dropzone-hint { font-size: 10px; color: var(--ms-text-muted); }
+
+.ms-file { display: flex; align-items: center; gap: 12px; }
+.ms-file-body { flex: 1; min-width: 0; }
+.ms-file-name { font-size: 12px; color: var(--ms-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-file-meta { margin-top: 3px; font-size: 10px; color: var(--ms-text-muted); }
+
+/* Zaman çizelgesi */
+.ms-timeline { position: relative; display: flex; flex-direction: column; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.ms-timeline-item { position: relative; display: flex; gap: 12px; }
+.ms-timeline-item:not(:last-child)::after { content: ""; position: absolute; top: 26px; bottom: -18px; left: 9px; width: 1px; background: var(--ms-border); }
+.ms-timeline-item > .ms-icon { width: 19px; height: 19px; color: var(--ms-accent); }
+.ms-timeline-item.is-waiting > .ms-icon { color: var(--ms-warning); }
+.ms-timeline-title { font-size: 12px; font-weight: 600; }
+.ms-timeline-date { margin: 4px 0 2px; font-size: 11px; color: var(--ms-text-muted); }
+.ms-timeline-note { font-size: 10px; color: var(--ms-text-muted); }
+
+/* Liste satırı (klasör, birim vb.) */
+.ms-list { display: flex; flex-direction: column; }
+.ms-list-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: var(--ms-text) !important; }
+.ms-list-item-body { flex: 1; min-width: 0; }
+.ms-list-item-title { font-size: 12px; font-weight: 600; }
+.ms-list-item-meta { margin-top: 3px; font-size: 10px; color: var(--ms-text-muted); }
+
+/* Klasör kartı */
+.ms-folder { display: block; height: 100%; padding: 16px; color: var(--ms-text) !important; }
+.ms-folder .ms-icon { width: 22px; height: 22px; color: var(--ms-accent); }
+.ms-folder-name { margin: 12px 0 10px; font-size: 12px; font-weight: 600; }
+.ms-folder-meta { font-size: 10px; color: var(--ms-text-muted); }
+
+/* Çubuk grafik */
+.ms-bars { display: flex; align-items: flex-end; justify-content: space-around; gap: 16px; height: 190px; padding: 0 8px 0; }
+.ms-bar { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; max-width: 70px; height: 100%; justify-content: flex-end; font-size: 11px; color: var(--ms-text-muted); }
+.ms-bar-value { color: var(--ms-accent); }
+.ms-bar-fill { width: 44px; border-radius: 3px 3px 0 0; background-color: #b5dcda; }
+.ms-bar.is-current .ms-bar-fill { background-color: var(--ms-accent); }
+[data-bs-theme=dark] .ms-bar-fill { background-color: #2b5052; }
+
+/* Tema önizleme kartı */
+.ms-theme-option { display: block; cursor: pointer; }
+.ms-theme-preview { position: relative; display: flex; gap: 6px; height: 112px; padding: 10px; border: 1px solid var(--ms-border); border-radius: var(--ms-radius); background: var(--ms-surface-muted); }
+.ms-theme-option:has(input:checked) .ms-theme-preview { border: 2px solid var(--ms-accent); padding: 9px; }
+.ms-theme-preview .is-side { width: 30px; border-radius: 3px; background: #3c8dbc; }
+.ms-theme-preview .is-main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 6px 26px 26px; gap: 6px; }
+.ms-theme-preview .is-main i { border-radius: 2px; background: #fff; }
+.ms-theme-preview .is-main i:first-child { grid-column: 1 / 3; width: 60px; background: #3c8dbc; }
+.ms-theme-preview .is-main i:last-child { grid-column: 1 / 3; }
+.ms-theme-preview.is-dark { background: #3c8dbc; }
+.ms-theme-preview.is-dark .is-side { background: #1d3e56; }
+.ms-theme-preview.is-dark .is-main i { background: #3780ad; }
+.ms-theme-preview.is-dark .is-main i:first-child { background: #fff; }
+.ms-theme-caption { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; }
+
+/* 6. Giriş ekranları ------------------------------------------------------ */
+.ms-auth { min-height: 100vh; }
+.ms-auth-aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 52px;
+    background-color: var(--ms-brand);
+    color: #fff;
+    overflow: hidden;
+}
+.ms-auth-aside > * { position: relative; }
+.ms-auth-aside-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ms-auth-aside-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(60, 141, 188, .96) 0%, rgba(60, 141, 188, .78) 60%, rgba(60, 141, 188, .4) 100%); }
+.ms-auth-title { margin: 0 0 24px; font-size: 44px; font-weight: 600; line-height: 1.5; color: #fff; }
+.ms-auth-text { max-width: 420px; margin: 0; font-size: 15px; color: #d1dfe8; }
+.ms-auth-features { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 38px; font-size: 12px; }
+.ms-auth-features span { display: inline-flex; align-items: center; gap: 8px; }
+.ms-auth-footnote { font-size: 11px; color: #c5d2dd; }
+
+.ms-auth-steps { display: flex; flex-direction: column; gap: 26px; margin: 0; padding: 0; list-style: none; }
+.ms-auth-steps li { display: flex; gap: 16px; }
+.ms-auth-step-no { font-size: 15px; color: var(--ms-on-brand-eyebrow); }
+.ms-auth-step-title { font-size: 14px; font-weight: 600; color: #fff; }
+.ms-auth-step-text { margin-top: 6px; font-size: 11px; color: var(--ms-on-brand-muted); }
+.ms-auth-accent-line { width: 44px; height: 3px; border-radius: 2px; background: var(--ms-accent); }
+
+.ms-auth-main { background-color: var(--ms-surface); }
+.ms-auth-main.is-muted { background-color: var(--ms-bg); }
+.ms-auth-panel { display: flex; flex-direction: column; width: 100%; max-width: 560px; min-height: 100%; margin: 0 auto; padding: 40px 0; }
+.ms-auth-panel-wide { max-width: 800px; }
+.ms-auth-heading { margin: 22px 0 18px; font-size: 32px; font-weight: 400; line-height: 1.4; }
+.ms-auth-lead { margin: 0; font-size: 14px; color: var(--ms-text-muted); }
+.ms-auth-legal { display: flex; justify-content: space-between; gap: 12px; padding-top: 24px; font-size: 11px; color: var(--ms-text-muted); }
+.ms-auth-legal a { color: var(--ms-text-muted) !important; }
+.ms-auth .ms-input { height: 44px; }
+.ms-auth .ms-btn-block { width: 100%; height: 48px; font-size: 14px; }
+
+@media (min-width: 992px) {
+    .ms-auth-aside { width: 600px; flex-shrink: 0; min-height: 100vh; }
+    .ms-auth-aside.is-narrow { width: 480px; padding: 52px 48px; }
+    .ms-auth-aside.is-narrow .ms-auth-title { font-size: 36px; }
+}
+
+/* 7. Duyarlı ayarlar ------------------------------------------------------ */
+@media (max-width: 991.98px) {
+    .ms-sidebar { padding-top: 24px; }
+    .ms-header .app-container,
+    .app-maysi .app-content .app-container,
+    .ms-footer .app-container { padding-left: 16px !important; padding-right: 16px !important; }
+    .app-maysi .app-header { height: 64px; }
+    .app-maysi .app-content { padding-top: 24px; }
+    .ms-page-header { flex-direction: column; gap: 12px; }
+    .ms-page-actions { padding-top: 0; }
+    .ms-hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .ms-auth-aside { padding: 32px 24px; }
+    .ms-auth-title { font-size: 30px; }
+    .ms-auth-panel { padding: 32px 24px; }
+    .ms-table-responsive { overflow-x: auto; }
+    .ms-table-responsive .ms-table { min-width: 640px; }
+}
