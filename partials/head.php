@@ -10,7 +10,7 @@ $title = isset($page['title']) ? $page['title'] . ' | ' . config('name') : confi
     <title><?= e($title) ?></title>
     <link rel="icon" href="<?= asset('media/favicon.svg') ?>" type="image/svg+xml">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700">
-    <link rel="stylesheet" href="<?= theme_asset('css/style.bundle.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/style.bundle.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/maysi.css') ?>">
     <script>
         // Tema tercihi sayfa çizilmeden uygulanır (açık / koyu / sistem).

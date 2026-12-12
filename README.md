@@ -27,12 +27,13 @@ Sayfalar şu an örnek veriyle çalışır; backend eklendiğinde yalnızca `dat
 ├── components/                     Tekrar eden arayüz parçaları (kart başlığı, rozet, form alanı, sekme ...)
 ├── data/                           Örnek veriler (backend gelince sorgularla değişecek)
 └── assets/
+    ├── css/style.bundle.css        Metronic 8.3.3 demo1 tema stili
     ├── css/maysi.css               MAYSİ renkleri, ölçüleri ve bileşenleri (Metronic üzerine)
+    ├── js/scripts.bundle.js        Metronic tema betikleri (menü, drawer)
     ├── js/maysi.js                 Tema seçimi, parola göster/gizle, dosya seçimi
+    ├── plugins/global/             Metronic eklenti paketi (Bootstrap, Popper ...)
     ├── media/icons/                Tasarımda kullanılan Lucide ikonları (SVG)
-    ├── media/halls, media/auth     Salon ve giriş ekranı görselleri
-    └── metronic/                   Metronic 8.3.3 demo1'den yalnızca kullanılan 3 dosya
-                                    (style.bundle.css, scripts.bundle.js, plugins.bundle.js)
+    └── media/halls, media/auth     Salon ve giriş ekranı görselleri
 ```
 
 ## Sayfa yazma kalıbı

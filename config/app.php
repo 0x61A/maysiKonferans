@@ -16,7 +16,4 @@ return [
     // Sunucu kök dizinine göre uygulamanın yolu. Boş bırakılırsa otomatik bulunur.
     // Örnek: '/maysiKonferans'
     'base_url' => '',
-
-    // Metronic tema dosyalarının bulunduğu klasör (assets/ altında).
-    'theme_path' => 'metronic',
 ];

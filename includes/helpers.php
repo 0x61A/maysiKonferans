@@ -52,12 +52,6 @@ function asset(string $path): string
     return url('assets/' . ltrim($path, '/'));
 }
 
-/** Metronic tema dosyasının URL'si (assets/metronic/...). */
-function theme_asset(string $path): string
-{
-    return asset(config('theme_path') . '/' . ltrim($path, '/'));
-}
-
 /**
  * Lucide ikonunu satır içi SVG olarak basar (renk currentColor'dan gelir).
  * Örnek: icon('bell'), icon('plus', 'ms-icon-sm')
