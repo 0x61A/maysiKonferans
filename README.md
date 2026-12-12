@@ -6,16 +6,7 @@ Sayfalar şu an örnek veriyle çalışır; backend eklendiğinde yalnızca `dat
 ## Kurulum
 
 1. Projeyi PHP 8.1+ çalıştıran bir sunucuya koyun (XAMPP, Laragon veya `php -S localhost:8000`).
-2. Metronic 8 **demo1** (HTML / Bootstrap sürümü) içindeki şu dosyaları `assets/metronic/` altına kopyalayın:
-
-   ```
-   assets/metronic/css/style.bundle.css
-   assets/metronic/js/scripts.bundle.js
-   assets/metronic/plugins/global/plugins.bundle.js
-   ```
-
-   Metronic'in başka dosyasına ihtiyaç yoktur. Uygulama bir alt klasörde çalışıyorsa adres otomatik bulunur;
-   gerekirse `config/app.php` içindeki `base_url` değerini elle verin.
+2. Uygulama bir alt klasörde çalışıyorsa adres otomatik bulunur; gerekirse `config/app.php` içindeki `base_url` değerini elle verin.
 3. Tarayıcıda `index.php` (oturum açma) sayfasını açın.
 
 ## Klasör yapısı
@@ -40,7 +31,8 @@ Sayfalar şu an örnek veriyle çalışır; backend eklendiğinde yalnızca `dat
     ├── js/maysi.js                 Tema seçimi, parola göster/gizle, dosya seçimi
     ├── media/icons/                Tasarımda kullanılan Lucide ikonları (SVG)
     ├── media/halls, media/auth     Salon ve giriş ekranı görselleri
-    └── metronic/                   Metronic tema dosyaları (repoya eklenmez, bkz. Kurulum)
+    └── metronic/                   Metronic 8.3.3 demo1'den yalnızca kullanılan 3 dosya
+                                    (style.bundle.css, scripts.bundle.js, plugins.bundle.js)
 ```
 
 ## Sayfa yazma kalıbı
