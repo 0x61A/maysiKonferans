@@ -3,17 +3,22 @@
 /** Kullanıcı ana menüsü. */
 require __DIR__ . '/includes/init.php';
 
-$user = current_user('user');
+$user = require_role(['user']);
+sync_completed_requests();
+
 $firstName = explode(' ', $user['name'])[0];
+$counters = request_user_counters((int) $user['id']);
 
 $stats = [
-    ['label' => 'Onay bekleyen', 'value' => 1, 'note' => 'SKS değerlendirmesinde', 'icon' => 'clock-3'],
-    ['label' => 'Onaylanan', 'value' => 2, 'note' => 'Yaklaşan etkinlikleriniz', 'icon' => 'circle-check'],
-    ['label' => 'Tamamlanan', 'value' => 4, 'note' => 'Bu dönem gerçekleşen', 'icon' => 'calendar-check'],
-    ['label' => 'Rapor bekleyen', 'value' => 1, 'note' => 'Etkinlik sonrası raporu tamamlayın', 'icon' => 'file-pen-line'],
+    ['label' => 'Onay bekleyen', 'value' => $counters['pending'], 'note' => 'SKS değerlendirmesinde', 'icon' => 'clock-3'],
+    ['label' => 'Onaylanan', 'value' => $counters['approved'], 'note' => 'Yaklaşan etkinlikleriniz', 'icon' => 'circle-check'],
+    ['label' => 'Tamamlanan', 'value' => $counters['completed'], 'note' => 'Bu dönem gerçekleşen', 'icon' => 'calendar-check'],
+    ['label' => 'Rapor bekleyen', 'value' => $counters['report_pending'], 'note' => 'Etkinlik sonrası raporu tamamlayın', 'icon' => 'file-pen-line'],
 ];
-$recentRequests = array_filter(data('requests'), static fn (array $r): bool => in_array($r['code'], ['MAY-2026-0142', 'MAY-2026-0135', 'MAY-2026-0108'], true));
-$events = data('events');
+
+$recentRequests = request_list_for_user((int) $user['id'], [], 1, 4)['items'];
+$pendingReport = request_pending_report_item((int) $user['id']);
+$events = upcoming_campus_events(4);
 
 layout_start('app', ['title' => 'Ana menü', 'role' => 'user', 'nav' => 'dashboard']);
 ?>
@@ -52,34 +57,42 @@ layout_start('app', ['title' => 'Ana menü', 'role' => 'user', 'nav' => 'dashboa
                         'action' => '<a href="' . e(url('requests.php')) . '" class="btn ms-btn ms-btn-sm ms-btn-ghost">Tümünü gör</a>',
                     ]); ?>
 
-                    <div class="ms-table-responsive">
-                        <table class="ms-table">
-                            <thead>
-                            <tr><th>Etkinlik / Başvuru</th><th>Tarih</th><th>Durum</th></tr>
-                            </thead>
-                            <tbody>
-                            <?php foreach ($recentRequests as $request): ?>
-                                <tr>
-                                    <td>
-                                        <span class="ms-cell-title"><?= e($request['title']) ?></span>
-                                        <span class="ms-cell-meta"><?= e($request['code']) ?> • <?= e($request['hall']) ?></span>
-                                    </td>
-                                    <td><?= e($request['short_date']) ?> • <?= e(explode(' – ', $request['time'])[0]) ?></td>
-                                    <td><?php component('status-badge', ['status' => $request['status']]); ?></td>
-                                </tr>
-                            <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
+                    <?php if ($recentRequests === []): ?>
+                        <p class="ms-fs-12 ms-text-muted mb-0">Henüz bir salon talebiniz bulunmuyor. İlk talebinizi oluşturmak için salonları inceleyebilirsiniz.</p>
+                    <?php else: ?>
+                        <div class="ms-table-responsive">
+                            <table class="ms-table">
+                                <thead>
+                                <tr><th>Etkinlik / Başvuru</th><th>Tarih</th><th>Durum</th></tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach ($recentRequests as $request):
+                                    $detailHref = url('request-detail.php?kod=' . urlencode((string) $request['code']));
+                                    ?>
+                                    <tr>
+                                        <td>
+                                            <a href="<?= e($detailHref) ?>" class="ms-cell-title text-reset"><?= e($request['title']) ?></a>
+                                            <span class="ms-cell-meta"><?= e($request['code']) ?> • <?= e($request['hall_name']) ?></span>
+                                        </td>
+                                        <td><?= e(format_tr_short_date((string) $request['event_date'])) ?> • <?= e(str_replace(':', '.', (string) $request['start_time'])) ?></td>
+                                        <td><?php component('status-badge', ['status' => $request['status']]); ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
 
-                    <div class="mt-6">
-                        <?php component('alert', [
-                            'variant' => 'warning',
-                            'icon' => 'file-pen-line',
-                            'text' => 'Akademik Uyum Semineri için etkinlik sonrası raporunuz bekleniyor.',
-                            'action' => '<a href="' . e(url('request-detail.php')) . '">Raporu aç →</a>',
-                        ]); ?>
-                    </div>
+                    <?php if ($pendingReport !== null): ?>
+                        <div class="mt-6">
+                            <?php component('alert', [
+                                'variant' => 'warning',
+                                'icon' => 'file-pen-line',
+                                'text' => $pendingReport['title'] . ' için etkinlik sonrası raporunuz bekleniyor.',
+                                'action' => '<a href="' . e(url('request-detail.php?kod=' . urlencode((string) $pendingReport['code']))) . '">Raporu aç →</a>',
+                            ]); ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -89,21 +102,25 @@ layout_start('app', ['title' => 'Ana menü', 'role' => 'user', 'nav' => 'dashboa
                 <div class="card-body">
                     <h2 class="ms-card-title mb-5">Yaklaşan etkinlikler</h2>
                     <div class="ms-eyebrow mb-5">Kampüs takvimi</div>
-                    <div class="d-flex flex-column gap-4">
-                        <?php foreach ($events as $event): ?>
-                            <div class="ms-event">
-                                <div class="ms-date-tile">
-                                    <span class="ms-date-tile-day"><?= e($event['day']) ?></span>
-                                    <span class="ms-date-tile-month"><?= e($event['month']) ?></span>
+                    <?php if ($events === []): ?>
+                        <p class="ms-fs-12 ms-text-muted mb-0">Yaklaşan onaylı kampüs etkinliği bulunmuyor.</p>
+                    <?php else: ?>
+                        <div class="d-flex flex-column gap-4">
+                            <?php foreach ($events as $event): ?>
+                                <div class="ms-event">
+                                    <div class="ms-date-tile">
+                                        <span class="ms-date-tile-day"><?= e($event['day']) ?></span>
+                                        <span class="ms-date-tile-month"><?= e($event['month']) ?></span>
+                                    </div>
+                                    <div>
+                                        <div class="ms-event-title"><?= e($event['title']) ?></div>
+                                        <div class="ms-event-place"><?= e($event['place']) ?></div>
+                                        <div class="ms-event-time"><?= e($event['time']) ?></div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="ms-event-title"><?= e($event['title']) ?></div>
-                                    <div class="ms-event-place"><?= e($event['place']) ?></div>
-                                    <div class="ms-event-time"><?= e($event['time']) ?></div>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

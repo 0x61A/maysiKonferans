@@ -109,6 +109,13 @@ function initials(string $name): string
 /** Oturumdaki kullanıcıyı, yoksa sayfanın rolüne ait örnek kullanıcıyı döndürür. */
 function current_user(string $role = 'user'): array
 {
+    if (function_exists('auth_user')) {
+        $authUser = auth_user();
+        if ($authUser !== null) {
+            return $authUser;
+        }
+    }
+
     if (!empty($_SESSION['user'])) {
         return $_SESSION['user'];
     }
@@ -116,6 +123,29 @@ function current_user(string $role = 'user'): array
     $users = data('demo-users');
 
     return $users[$role] ?? $users['user'];
+}
+
+/** SQL tarih-saatini Türkçe biçimde döndürür (15 Eylül 2026 veya 2 Kasım 2026 • 09.12). */
+function format_tr_date(?string $sqlDateTime, bool $withTime = false): string
+{
+    if ($sqlDateTime === null || trim($sqlDateTime) === '') {
+        return '—';
+    }
+
+    try {
+        $date = new DateTimeImmutable($sqlDateTime);
+    } catch (Throwable) {
+        return '—';
+    }
+
+    $months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    $formatted = sprintf('%d %s %d', $date->format('j'), $months[(int) $date->format('n') - 1], $date->format('Y'));
+
+    if ($withTime) {
+        $formatted .= ' • ' . $date->format('H.i');
+    }
+
+    return $formatted;
 }
 
 /** Bugünün tarihini Türkçe biçimde döndürür (2 Kasım 2026, Pazartesi). */

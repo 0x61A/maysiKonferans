@@ -2,9 +2,51 @@
 
 /**
  * Oturum açma ekranı.
- * Backend: form POST ile auth/login.php (veya ileride Laravel Fortify) uç noktasına gönderilir.
  */
 require __DIR__ . '/includes/init.php';
+
+if (auth_check() && !is_post()) {
+    $loggedUser = auth_user();
+    if (!empty($loggedUser['force_password_change'])) {
+        redirect('account.php?tab=security');
+    }
+    redirect(auth_home_url($loggedUser['role']));
+}
+
+if (is_post()) {
+    require_csrf('index.php');
+
+    $v = validate($_POST, [
+        'username' => 'required|max_len:190',
+        'password' => 'required|max_len:200',
+    ], [
+        'username' => 'Kullanıcı adı veya e-posta',
+        'password' => 'Parola',
+    ]);
+
+    if (!$v['ok']) {
+        set_old_input($_POST);
+        set_form_errors($v['errors']);
+        redirect('index.php');
+    }
+
+    $remember = !empty($_POST['remember']);
+    $res = auth_login((string) $v['data']['username'], (string) ($_POST['password'] ?? ''), $remember);
+
+    if (!$res['ok']) {
+        set_old_input($_POST);
+        flash('danger', (string) $res['error']);
+        redirect('index.php');
+    }
+
+    $loggedUser = $res['user'];
+    if (!empty($loggedUser['force_password_change'])) {
+        flash('warning', 'İlk girişiniz nedeniyle lütfen yeni bir parola belirleyin.');
+        redirect('account.php?tab=security');
+    }
+
+    redirect(auth_pull_intended_url(auth_home_url($loggedUser['role'])));
+}
 
 layout_start('auth', ['title' => 'Oturum açma', 'aside' => 'login']);
 ?>
@@ -19,10 +61,15 @@ layout_start('auth', ['title' => 'Oturum açma', 'aside' => 'login']);
         <h2 class="ms-auth-heading"><?= e(config('name')) ?>’ye hoş geldiniz</h2>
         <p class="ms-auth-lead mb-8">Devam etmek için kurumsal hesabınızla oturum açın.</p>
 
-        <form method="post" action="<?= e(url('dashboard.php')) ?>" class="d-flex flex-column gap-6" novalidate>
+        <?php component('flash-messages'); ?>
+
+        <form method="post" action="<?= e(url('index.php')) ?>" class="d-flex flex-column gap-6" novalidate>
+            <?= csrf_field() ?>
+
             <?php component('field', [
                 'label' => 'Kullanıcı adı veya kurumsal e-posta',
                 'name' => 'username',
+                'value' => (string) old('username'),
                 'placeholder' => 'Kullanıcı adınızı girin',
                 'icon' => 'user-round',
             ]); ?>
@@ -38,9 +85,9 @@ layout_start('auth', ['title' => 'Oturum açma', 'aside' => 'login']);
 
             <div class="d-flex align-items-center justify-content-between">
                 <label class="ms-check-label">
-                    <input type="checkbox" class="form-check-input ms-check" name="remember"> Beni hatırla
+                    <input type="checkbox" class="form-check-input ms-check" name="remember" value="1"> Beni hatırla
                 </label>
-                <a href="#" class="ms-link">Parolamı unuttum</a>
+                <a href="<?= e(url('account-request.php')) ?>" class="ms-link">Parolamı unuttum</a>
             </div>
 
             <button type="submit" class="btn ms-btn ms-btn-primary ms-btn-block mt-2">

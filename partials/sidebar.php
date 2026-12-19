@@ -8,7 +8,7 @@
 $navigation = require ROOT_PATH . '/config/navigation.php';
 $items = $navigation['primary'][$user['role']] ?? $navigation['primary']['user'];
 $active = $page['nav'] ?? '';
-$homeUrl = $items[0]['url'] ?? 'dashboard.php';
+$homeUrl = function_exists('auth_home_url') ? auth_home_url($user['role']) : ($items[0]['url'] ?? 'dashboard.php');
 ?>
 <div id="kt_app_sidebar" class="app-sidebar ms-sidebar flex-column"
      data-kt-drawer="true" data-kt-drawer-name="app-sidebar"

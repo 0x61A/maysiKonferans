@@ -27,11 +27,11 @@ $primary = [
         ['key' => 'files', 'label' => 'Dosya paylaşımı', 'icon' => 'folder-closed', 'url' => 'files.php'],
     ],
     'admin' => [
-        ['key' => 'dashboard', 'label' => 'Yönetim özeti', 'icon' => 'layout-dashboard', 'url' => '#'],
-        ['key' => 'users', 'label' => 'Kullanıcı yönetimi', 'icon' => 'users', 'url' => 'admin-users.php'],
-        ['key' => 'units', 'label' => 'Kurumsal birimler', 'icon' => 'building-2', 'url' => '#'],
-        ['key' => 'permissions', 'label' => 'Yetkilendirme', 'icon' => 'shield-check', 'url' => '#'],
-        ['key' => 'audit', 'label' => 'Denetim kaydı', 'icon' => 'history', 'url' => '#'],
+        ['key' => 'dashboard', 'label' => 'Yönetim özeti', 'icon' => 'layout-dashboard', 'url' => 'admin-users.php'],
+        ['key' => 'users', 'label' => 'Kullanıcı yönetimi', 'icon' => 'users', 'url' => 'admin-users.php?sekme=users'],
+        ['key' => 'units', 'label' => 'Kurumsal birimler', 'icon' => 'building-2', 'url' => 'admin-users.php?sekme=units'],
+        ['key' => 'permissions', 'label' => 'Yetkilendirme', 'icon' => 'shield-check', 'url' => 'admin-users.php?sekme=permissions'],
+        ['key' => 'audit', 'label' => 'Denetim kaydı', 'icon' => 'history', 'url' => 'admin-users.php?sekme=audit'],
         ['key' => 'requests', 'label' => 'Taleplerim', 'icon' => 'clipboard-list', 'url' => 'requests.php'],
     ],
 ];

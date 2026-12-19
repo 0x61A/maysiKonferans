@@ -5,6 +5,7 @@
  * Renk varyantları assets/css/maysi.css içindeki .ms-badge-* sınıflarına karşılık gelir.
  */
 return [
+    'draft' => ['Taslak', 'muted'],
     'pending' => ['Onay bekliyor', 'warning'],
     'approved' => ['Onaylandı', 'info'],
     'approved_short' => ['Onaylı', 'info'],
@@ -16,5 +17,6 @@ return [
     'open' => ['Rezervasyona açık', 'muted'],
     'selected' => ['Seçili salon', 'info'],
     'draft_report' => ['Rapor taslak', 'warning'],
+    'submitted_report' => ['Rapor gönderildi', 'info'],
     'past' => ['Geçmiş etkinlik', 'muted'],
 ];

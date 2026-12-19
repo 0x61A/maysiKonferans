@@ -21,5 +21,6 @@ require ROOT_PATH . '/partials/head.php';
 </div>
 
 <?php require ROOT_PATH . '/partials/scripts.php'; ?>
+<?php if (function_exists('clear_form_state')) { clear_form_state(); } ?>
 </body>
 </html>

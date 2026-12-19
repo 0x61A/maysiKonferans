@@ -29,7 +29,8 @@
     }
 
     function initTheme() {
-        applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+        var synced = document.body && document.body.getAttribute('data-ms-theme-sync');
+        applyTheme(synced || localStorage.getItem(THEME_KEY) || 'light');
 
         document.addEventListener('click', function (event) {
             var option = event.target.closest('[data-ms-theme]');
